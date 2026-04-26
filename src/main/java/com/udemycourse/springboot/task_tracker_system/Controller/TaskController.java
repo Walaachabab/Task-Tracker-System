@@ -1,5 +1,7 @@
 package com.udemycourse.springboot.task_tracker_system.Controller;
 import java.util.ArrayList;
+
+import com.udemycourse.springboot.task_tracker_system.ApiResponse.ApiResponse;
 import com.udemycourse.springboot.task_tracker_system.Model.Task;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -12,8 +14,7 @@ import java.util.ArrayList;
 @RequestMapping("/tasks")
 public class TaskController {
 
-    ArrayList<Task> tasks = new ArrayList<Task>();
-
+ ArrayList<Task> tasks = new ArrayList<Task>();
 
 // 1 endpoint : Read(GET)
     @GetMapping("/get")
@@ -21,36 +22,37 @@ public ArrayList<Task> getTasks() {
         return tasks;
     }
 
+
 // 2 endpoint: Creat(POST)
     @PostMapping("/add")
-   public String addTask(@RequestBody Task task) {
+   public ApiResponse addTask(@RequestBody Task task) {
         tasks.add(task);
-        return "Task added successfully";
+        return new ApiResponse ("Task added successfully");
     }
 
 // 3 endpoint: Update(PUT)
 @PutMapping("/update/{index}")
-public String updateTask(@PathVariable int index, @RequestBody Task task) {
+public ApiResponse updateTask(@PathVariable int index, @RequestBody Task task) {
     tasks.set(index, task);
-    return "Task updated successfully";
+    return new ApiResponse("Task updated successfully");
 }
 
 // 4 endpoint: Delete (Delete)
     @DeleteMapping("/delete/{index}")
-    public String deleteTask(@PathVariable int index) {
+    public ApiResponse deleteTask(@PathVariable int index) {
         tasks.remove(index);
-        return "Task deleted successfully";
+        return new ApiResponse("Task deleted successfully");
     }
 
 // 5 endpoint : Change the task status as done or not done
     @PutMapping("/change-status/{index}")
-    public String changeStatus(@PathVariable int index) {
+    public ApiResponse changeStatus(@PathVariable int index) {
         if (tasks.get(index).getStatus().equals("not done")) {
             tasks.get(index).setStatus("done");
         } else {
             tasks.get(index).setStatus("not done");
         }
-        return "Task status changed successfully";
+        return new ApiResponse("Task status changed successfully");
     }
 
 
